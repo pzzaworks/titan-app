@@ -97,6 +97,8 @@ export const config = {
 
   links: {
     github: "https://github.com/pzzaworks/titan-app",
+    terms: "https://pzza.works/terms-conditions",
+    privacy: "https://pzza.works/privacy-policy",
   },
 
   faucet: {

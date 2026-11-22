@@ -59,6 +59,13 @@ const nextConfig = {
     'encoding',
     '@react-native-async-storage/async-storage',
   ],
+  // Legal pages are shared across pzzaworks projects and live on pzza.works.
+  async redirects() {
+    return [
+      { source: '/terms', destination: 'https://pzza.works/terms-conditions', permanent: true },
+      { source: '/privacy', destination: 'https://pzza.works/privacy-policy', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

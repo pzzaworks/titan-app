@@ -166,8 +166,6 @@ export const sitemapRoutes: SitemapRoute[] = [
   { path: "/borrow", priority: 0.8, changeFrequency: "weekly", sourceFile: "src/app/borrow/page.tsx" },
   { path: "/governance", priority: 0.8, changeFrequency: "weekly", sourceFile: "src/app/governance/page.tsx" },
   { path: "/faucet", priority: 0.7, changeFrequency: "weekly", sourceFile: "src/app/faucet/page.tsx" },
-  { path: "/terms", priority: 0.3, changeFrequency: "monthly", sourceFile: "src/app/terms/page.tsx" },
-  { path: "/privacy", priority: 0.3, changeFrequency: "monthly", sourceFile: "src/app/privacy/page.tsx" },
 ];
 
 /**

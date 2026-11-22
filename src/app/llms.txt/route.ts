@@ -1,3 +1,4 @@
+import { config } from "@/config";
 import { seoConfig } from "@/lib/seo";
 
 /**
@@ -31,8 +32,8 @@ const body = `# ${siteName} DeFi
 
 ## Legal
 
-- [Privacy](${siteUrl}/privacy): Titan privacy notice.
-- [Terms](${siteUrl}/terms): Titan terms of use.
+- [Privacy](${config.links.privacy}): Privacy policy covering Titan and the other pzzaworks projects.
+- [Terms](${config.links.terms}): Terms covering Titan and the other pzzaworks projects.
 
 ## Links
 

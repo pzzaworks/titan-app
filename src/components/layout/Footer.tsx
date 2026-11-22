@@ -25,8 +25,8 @@ const resourceLinks = [
 ];
 
 const legalLinks = [
-  { href: "/terms", label: "Terms" },
-  { href: "/privacy", label: "Privacy" },
+  { href: config.links.terms, label: "Terms" },
+  { href: config.links.privacy, label: "Privacy" },
 ];
 
 const footerSections = [
