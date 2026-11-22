@@ -24,16 +24,10 @@ const resourceLinks = [
   { href: config.links.github, label: "GitHub" },
 ];
 
-const legalLinks = [
-  { href: config.links.terms, label: "Terms" },
-  { href: config.links.privacy, label: "Privacy" },
-];
-
 const footerSections = [
   { title: "Product", links: productColumns[0] },
   { title: "More", links: productColumns[1] },
   { title: "Resources", links: resourceLinks },
-  { title: "Legal", links: legalLinks },
 ];
 
 export function Footer() {
@@ -61,7 +55,7 @@ export function Footer() {
               </Link>
             </Reveal>
             <Reveal
-              className="grid grid-cols-2 gap-x-8 gap-y-8 pt-1 min-[540px]:grid-cols-4 md:gap-x-10 md:gap-y-10 md:pt-2 xl:justify-self-center xl:pt-4 xl:[grid-template-columns:160px_160px_170px_170px] xl:gap-16"
+              className="grid grid-cols-2 gap-x-8 gap-y-8 pt-1 min-[540px]:grid-cols-3 md:gap-x-10 md:gap-y-10 md:pt-2 xl:justify-self-center xl:pt-4 xl:[grid-template-columns:160px_160px_170px] xl:gap-16"
               delay={0.08}
               y={40}
             >
