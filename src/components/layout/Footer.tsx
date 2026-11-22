@@ -96,7 +96,17 @@ export function Footer() {
               y={34}
             >
               <p>Swap, stake, borrow, add liquidity, and vote.</p>
-              <p>© 2026 {config.appName}. All rights reserved.</p>
+              <p>
+                © 2026{" "}
+                <a
+                  href="https://pzza.works"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-white"
+                >
+                  pzzaworks
+                </a>
+              </p>
             </Reveal>
           </div>
         </div>
