@@ -140,7 +140,8 @@ export function Navbar() {
             <motion.button
               ref={menuButtonRef}
               onClick={() => setMobileMenuOpen((open) => !open)}
-              aria-label="Open menu"
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileMenuOpen}
               className={cn(
                 "flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border transition-all duration-300",
                 mobileMenuOpen
@@ -157,11 +158,33 @@ export function Navbar() {
                 delay: prefersReducedMotion ? 0 : 0.14,
               }}
             >
-              {mobileMenuOpen ? (
-                <X className="h-[18px] w-[18px]" />
-              ) : (
-                <Menu className="h-[18px] w-[18px]" />
-              )}
+              {/* Both icons stay mounted so the hamburger and close icons crossfade with a rotation */}
+              <span className="relative block h-[18px] w-[18px]" aria-hidden="true">
+                <motion.span
+                  className="absolute inset-0"
+                  initial={false}
+                  animate={
+                    mobileMenuOpen
+                      ? { opacity: 0, rotate: prefersReducedMotion ? 0 : -90, scale: prefersReducedMotion ? 1 : 0.5 }
+                      : { opacity: 1, rotate: 0, scale: 1 }
+                  }
+                  transition={{ duration: prefersReducedMotion ? 0.01 : 0.22, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <Menu className="h-[18px] w-[18px]" />
+                </motion.span>
+                <motion.span
+                  className="absolute inset-0"
+                  initial={false}
+                  animate={
+                    mobileMenuOpen
+                      ? { opacity: 1, rotate: 0, scale: 1 }
+                      : { opacity: 0, rotate: prefersReducedMotion ? 0 : 90, scale: prefersReducedMotion ? 1 : 0.5 }
+                  }
+                  transition={{ duration: prefersReducedMotion ? 0.01 : 0.22, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <X className="h-[18px] w-[18px]" />
+                </motion.span>
+              </span>
             </motion.button>
           </div>
         </div>
