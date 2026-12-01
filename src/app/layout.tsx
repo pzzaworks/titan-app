@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { Roboto_Mono } from "next/font/google";
-import { headers } from "next/headers";
 import Script from "next/script";
 import { Providers } from "./providers";
 import { Navbar } from "@/components/layout/Navbar";
@@ -43,10 +42,12 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  // iOS ignores SVG touch icons, so the apple icon is a 180x180 PNG, served
+  // at the root path iOS also probes on its own.
   icons: {
     icon: "/titan-logo.svg",
     shortcut: "/titan-logo.svg",
-    apple: "/titan-logo.svg",
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
   },
   openGraph: {
     type: "website",
@@ -64,14 +65,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+// No request data (headers/cookies) is read here, so every page stays
+// statically rendered and cacheable; wallet state is restored on the client.
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const headersList = await headers();
-  const cookies = headersList.get("cookie");
-
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -95,7 +95,7 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
         />
-        <Providers cookies={cookies}>
+        <Providers>
           {shouldLoadAnalytics ? (
             <Script
               src="/api/rybbit/script.js"
