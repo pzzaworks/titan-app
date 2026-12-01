@@ -3,7 +3,7 @@
 import { ReactNode, useState } from "react";
 import { ThemeProvider } from "next-themes";
 import { QueryClient, QueryClientProvider, MutationCache, QueryCache } from "@tanstack/react-query";
-import { WagmiProvider, cookieToInitialState } from "wagmi";
+import { WagmiProvider } from "wagmi";
 import { Toaster } from "sonner";
 import { wagmiConfig, initializeAppKit } from "@/lib/wagmi";
 
@@ -14,10 +14,9 @@ initializeAppKit();
 
 interface ProvidersProps {
   children: ReactNode;
-  cookies: string | null;
 }
 
-export function Providers({ children, cookies }: ProvidersProps) {
+export function Providers({ children }: ProvidersProps) {
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -55,10 +54,12 @@ export function Providers({ children, cookies }: ProvidersProps) {
       })
   );
 
-  const initialState = cookieToInitialState(wagmiConfig, cookies);
-
+  // No server-side initial state: reading the request cookie for it would make
+  // every page dynamic and uncacheable. With `ssr: true` and cookie storage
+  // (lib/wagmi.ts), WagmiProvider restores the stored connection and
+  // reconnects on mount, so the server and first client render match.
   return (
-    <WagmiProvider config={wagmiConfig} initialState={initialState}>
+    <WagmiProvider config={wagmiConfig}>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider
           attribute="class"
