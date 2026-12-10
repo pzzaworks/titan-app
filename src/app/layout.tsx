@@ -45,8 +45,8 @@ export const metadata: Metadata = {
   // iOS ignores SVG touch icons, so the apple icon is a 180x180 PNG, served
   // at the root path iOS also probes on its own.
   icons: {
-    icon: "/titan-logo.svg",
-    shortcut: "/titan-logo.svg",
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
     apple: { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
   },
   openGraph: {
