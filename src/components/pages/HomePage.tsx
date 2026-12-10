@@ -315,7 +315,7 @@ export default function Home() {
             <img
               src="/titan-logo.svg"
               alt=""
-              className="ml-[-24%] block h-[184%] w-auto max-w-none shrink-0 object-contain object-left opacity-95"
+              className="ml-[-24%] block h-[184%] w-auto max-w-[132%] shrink-0 object-contain object-left opacity-95"
             />
           </div>
           <div className="grid grid-cols-12 gap-x-2 gap-y-2">
