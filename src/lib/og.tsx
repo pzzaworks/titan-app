@@ -15,7 +15,7 @@ export const ogContentType = "image/png";
 
 // Brand palette taken from the original og-image.png / globals.css: a deep
 // forest-green canvas with a warm cream foreground.
-const brandGreen = "#213024";
+const brandGreen = "#243025";
 const brandCream = "#eae5dd";
 const brandMuted = "#9aae9d";
 

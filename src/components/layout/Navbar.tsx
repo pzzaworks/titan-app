@@ -145,7 +145,7 @@ export function Navbar() {
               className={cn(
                 "flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border transition-all duration-300",
                 mobileMenuOpen
-                  ? "border-[#213024] bg-[#213024] text-[#e1ded6]"
+                  ? "border-[#243025] bg-[#243025] text-[#e1ded6]"
                   : isHeroVisible
                     ? "border-white/30 bg-transparent text-[var(--color-warm-50)]"
                     : "border-[color:color-mix(in_srgb,var(--color-foreground)_15%,transparent)] bg-[var(--color-background)]/96 text-[var(--color-foreground)] shadow-[0_14px_28px_rgba(0,0,0,0.06)] backdrop-blur-sm"

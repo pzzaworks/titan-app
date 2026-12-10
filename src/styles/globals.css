@@ -38,8 +38,8 @@ textarea:focus-within {
 @theme {
   --color-eigenpal-black: #2a1a1d;
   --color-eigenpal-cream: #eae5dd;
-  --color-eigenpal-green: #213024;
-  --color-eigenpal-green-dark: #213024;
+  --color-eigenpal-green: #243025;
+  --color-eigenpal-green-dark: #243025;
   --color-eigenpal-purple: #9177cf;
   --color-eigenpal-grid-border: #8b8376;
 
@@ -47,7 +47,7 @@ textarea:focus-within {
   --color-titan-green-light: #26d260;
   /* Brand green darkened (same hue) for text on light surfaces: >= 4.5:1 on cream, white and green-tinted cards */
   --color-titan-green-text: #147133;
-  --color-titan-green-dark: #213024;
+  --color-titan-green-dark: #243025;
   --color-titan-green-muted: #f2f0ec;
 
   --color-warm-50: #f7f4ed;
@@ -129,7 +129,7 @@ textarea:focus-within {
 :root {
   --color-eigenpal-black: #2a1a1d;
   --color-eigenpal-cream: #eae5dd;
-  --color-eigenpal-green: #213024;
+  --color-eigenpal-green: #243025;
   --color-titan-green: #26d862;
   --color-titan-green-light: #26d260;
   --color-titan-green-text: #147133;
