@@ -67,7 +67,7 @@ export function StatsCard({
           <Icon className="h-4 w-4 shrink-0 text-[var(--color-muted-foreground)]/72 sm:h-5 sm:w-5" />
         )}
       </div>
-      <p className="min-w-0 break-words font-display text-[clamp(2rem,10vw,2.75rem)] leading-[0.92] font-[300] tracking-[-0.04em] text-[var(--color-eigenpal-green)]">
+      <p className="min-w-0 break-words font-display text-[clamp(2rem,10vw,2.75rem)] leading-[0.92] font-[300] tracking-[-0.04em] text-[var(--color-titan-green-dark)]">
         {value}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-2">

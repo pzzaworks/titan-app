@@ -81,7 +81,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://ethereum-sepolia-rpc.publicnode.com" />
       </head>
       <body
-        className={`${GeistSans.variable} ${robotoMono.variable} font-sans antialiased bg-eigenpal-cream`}
+        className={`${GeistSans.variable} ${robotoMono.variable} font-sans antialiased bg-titan-cream`}
       >
         {/*
           Emit the root JSON-LD graph as a direct child of <body> (a Server

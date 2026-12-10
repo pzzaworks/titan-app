@@ -31,7 +31,7 @@ export default function NotFound() {
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/"
-              className="inline-flex h-11 items-center justify-center rounded-xl bg-[var(--color-titan-green-dark)] px-5 text-[16px] font-[350] text-[var(--color-warm-50)] transition-colors hover:bg-[var(--color-eigenpal-green)]"
+              className="inline-flex h-11 items-center justify-center rounded-xl bg-[var(--color-titan-green-dark)] px-5 text-[16px] font-[350] text-[var(--color-warm-50)] transition-colors hover:bg-[var(--color-titan-green-dark)]"
             >
               Go Home
             </Link>

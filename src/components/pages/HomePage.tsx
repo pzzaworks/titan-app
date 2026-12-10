@@ -208,7 +208,7 @@ export default function Home() {
                 delay={index * 0.06}
                 className="col-span-12 mt-10 flex min-h-[300px] flex-col justify-between rounded-xl bg-white/55 p-7 md:col-span-3 md:mt-12 md:min-h-[430px]"
               >
-                <p className="font-display text-[72px] leading-[0.9] font-[300] tracking-[-0.04em] text-[var(--color-eigenpal-green)] md:text-[92px]">
+                <p className="font-display text-[72px] leading-[0.9] font-[300] tracking-[-0.04em] text-[var(--color-titan-green-dark)] md:text-[92px]">
                   {stat.value}
                 </p>
                 <div className="space-y-3">
@@ -307,7 +307,7 @@ export default function Home() {
       </section>
 
       <section className="px-4 pt-8 pb-18 md:pt-12 md:pb-22">
-        <Reveal className="section-shell relative overflow-hidden rounded-xl bg-[var(--color-eigenpal-green)] px-4 py-20 md:px-10 md:py-28">
+        <Reveal className="section-shell relative overflow-hidden rounded-xl bg-[var(--color-titan-green-dark)] px-4 py-20 md:px-10 md:py-28">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-0 hidden w-[48%] overflow-hidden md:flex md:items-center"
