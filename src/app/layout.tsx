@@ -25,12 +25,9 @@ export const metadata: Metadata = {
   description: seoConfig.siteDescription,
   keywords: [...seoConfig.defaultKeywords],
   applicationName: seoConfig.siteName,
-  authors: [{ name: "Berke (pzzaworks)", url: "https://pzza.works" }],
-  creator: "Berke (pzzaworks)",
-  publisher: "Berke (pzzaworks)",
-  alternates: {
-    canonical: "/",
-  },
+  authors: [{ name: "Berke Kiran", url: "https://berkekiran.com/" }],
+  creator: "Berke Kiran",
+  publisher: "pzzaworks",
   robots: {
     index: true,
     follow: true,

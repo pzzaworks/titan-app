@@ -6,9 +6,10 @@
   "license": "MIT",
   "scripts": {
     "dev": "next dev -p 3200",
-    "build": "next build --webpack",
+    "build": "node scripts/sitemap-lastmod.mjs && next build --webpack",
     "start": "next start",
     "lint": "eslint",
+    "lastmod": "node scripts/sitemap-lastmod.mjs",
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {

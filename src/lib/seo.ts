@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 
 export const seoConfig = {
   siteUrl: "https://titandefi.org",
-  siteName: "Titan",
-  siteTitle: "Titan DeFi Super App on Sepolia",
+  // "Titan" alone collides with many crypto brands, so the distinctive
+  // "Titan DeFi" is the name everywhere (title, og:site_name, schema) and the
+  // short forms are only declared as alternate names.
+  siteName: "Titan DeFi",
+  siteAlternateNames: ["Titan", "titandefi.org"],
+  siteTitle: "Titan DeFi: Testnet Super App for Swap, Stake and Borrow",
   siteDescription:
-    "Titan is an experimental DeFi app on Ethereum Sepolia that brings swaps, liquidity, staking, borrowing, governance, sTITAN, and faucet flows into one interface.",
+    "Titan DeFi is an experimental DeFi app on Ethereum Sepolia that brings swaps, liquidity, staking, borrowing, governance, sTITAN, and faucet flows into one interface.",
   defaultKeywords: [
     "defi",
     "ethereum",
@@ -25,9 +29,8 @@ export const seoConfig = {
     url: "/og-image.png",
     width: 1200,
     height: 630,
-    alt: "Titan",
+    alt: "Titan DeFi",
   },
-  logoUrl: "https://titandefi.org/titan-logo.svg",
   githubUrl: "https://github.com/pzzaworks/titan-app",
   twitterUrl: "https://x.com/pzzaworks",
   twitterHandle: "@pzzaworks",
@@ -36,7 +39,11 @@ export const seoConfig = {
 export interface PageMetadataConfig {
   title?: string;
   description: string;
-  path: string;
+  /**
+   * Route path used for the canonical and og:url. Omit it only for pages that
+   * have no URL of their own (the 404 page), which then get no canonical.
+   */
+  path?: string;
   keywords?: string[];
   noIndex?: boolean;
   /**
@@ -91,7 +98,7 @@ export function createPageMetadata({
   noIndex = false,
   ogImage,
 }: PageMetadataConfig): Metadata {
-  const url = buildUrl(path);
+  const url = path ? buildUrl(path) : undefined;
   const pageTitle = resolveTitle(title);
   const socialTitle = buildSocialTitle(title);
   const ogImages = ogImage ? [{ url: ogImage, width: 1200, height: 630 }] : undefined;
@@ -101,7 +108,9 @@ export function createPageMetadata({
     description,
     keywords: [...seoConfig.defaultKeywords, ...keywords],
     alternates: {
-      canonical: path,
+      // null explicitly clears any inherited canonical, so a page without its
+      // own URL (the 404 page) never claims one.
+      canonical: path ?? null,
     },
     robots: noIndex
       ? {
@@ -119,7 +128,7 @@ export function createPageMetadata({
     openGraph: {
       type: "website",
       locale: "en_US",
-      url,
+      ...(url ? { url } : {}),
       siteName: seoConfig.siteName,
       title: socialTitle,
       description,
@@ -149,23 +158,53 @@ export interface SitemapRoute {
     | "yearly"
     | "never";
   /**
-   * Path to the route's source file, relative to the project root. The sitemap
-   * derives a real per-URL lastModified date from this file (git commit date,
-   * falling back to filesystem mtime) instead of stamping every URL with the
-   * build time.
+   * Files that render the route's content, relative to the project root. The
+   * sitemap uses the latest of their recorded modification dates (from the
+   * lastmod manifest) as the URL's lastModified. Keep this list in sync with
+   * SOURCES in scripts/sitemap-lastmod.mjs.
    */
-  sourceFile: string;
+  sourceFiles: readonly string[];
 }
 
 export const sitemapRoutes: SitemapRoute[] = [
-  { path: "/", priority: 1, changeFrequency: "weekly", sourceFile: "src/app/page.tsx" },
-  { path: "/swap", priority: 0.9, changeFrequency: "weekly", sourceFile: "src/app/swap/page.tsx" },
-  { path: "/liquidity", priority: 0.9, changeFrequency: "weekly", sourceFile: "src/app/liquidity/page.tsx" },
-  { path: "/earn", priority: 0.8, changeFrequency: "weekly", sourceFile: "src/app/earn/page.tsx" },
-  { path: "/stitan", priority: 0.8, changeFrequency: "weekly", sourceFile: "src/app/stitan/page.tsx" },
-  { path: "/borrow", priority: 0.8, changeFrequency: "weekly", sourceFile: "src/app/borrow/page.tsx" },
-  { path: "/governance", priority: 0.8, changeFrequency: "weekly", sourceFile: "src/app/governance/page.tsx" },
-  { path: "/faucet", priority: 0.7, changeFrequency: "weekly", sourceFile: "src/app/faucet/page.tsx" },
+  {
+    path: "/",
+    priority: 1,
+    changeFrequency: "weekly",
+    sourceFiles: [
+      "src/app/page.tsx",
+      "src/components/pages/HomePage.tsx",
+      "src/components/pages/HomeFaq.tsx",
+      "src/components/pages/home-faq.ts",
+    ],
+  },
+  { path: "/swap", priority: 0.9, changeFrequency: "weekly", sourceFiles: ["src/app/swap/page.tsx"] },
+  {
+    path: "/liquidity",
+    priority: 0.9,
+    changeFrequency: "weekly",
+    sourceFiles: ["src/app/liquidity/page.tsx", "src/components/pages/LiquidityPage.tsx"],
+  },
+  { path: "/earn", priority: 0.8, changeFrequency: "weekly", sourceFiles: ["src/app/earn/page.tsx"] },
+  { path: "/stitan", priority: 0.8, changeFrequency: "weekly", sourceFiles: ["src/app/stitan/page.tsx"] },
+  {
+    path: "/borrow",
+    priority: 0.8,
+    changeFrequency: "weekly",
+    sourceFiles: ["src/app/borrow/page.tsx", "src/components/pages/BorrowPage.tsx"],
+  },
+  {
+    path: "/governance",
+    priority: 0.8,
+    changeFrequency: "weekly",
+    sourceFiles: ["src/app/governance/page.tsx", "src/components/pages/GovernancePage.tsx"],
+  },
+  {
+    path: "/faucet",
+    priority: 0.7,
+    changeFrequency: "weekly",
+    sourceFiles: ["src/app/faucet/page.tsx", "src/components/pages/FaucetPage.tsx"],
+  },
 ];
 
 /**
@@ -184,57 +223,66 @@ export interface JsonLdNode {
   [key: string]: JsonLdValue;
 }
 
-const organizationId = `${seoConfig.siteUrl}/#organization`;
+// Shared entity ids. pzzaworks (the studio) and Berke Kiran (the maker) are
+// described in full on pzza.works and berkekiran.com; every product site
+// repeats the same compact nodes under the same @id so search engines merge
+// them into one entity instead of a separate one per site.
+const organizationId = "https://pzza.works/#organization";
+const personId = "https://berkekiran.com/#person";
 const websiteId = `${seoConfig.siteUrl}/#website`;
-const personId = `${seoConfig.siteUrl}/#berke`;
+const applicationId = `${seoConfig.siteUrl}/#app`;
 
-/**
- * The site author / maintainer as a schema.org Person. Used for E-E-A-T so the
- * Organization, WebSite, and SoftwareApplication nodes all attribute the work
- * to a real, verifiable individual with linked X and GitHub profiles.
- */
-const authorPerson: JsonLdNode = {
+/** pzzaworks, the studio that publishes Titan DeFi. */
+const studioOrganization: JsonLdNode = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": organizationId,
+  name: "pzzaworks",
+  url: "https://pzza.works",
+  logo: "https://pzza.works/icon-512.png",
+  sameAs: ["https://github.com/pzzaworks", "https://x.com/pzzaworks"],
+};
+
+/** Berke Kiran, who builds and maintains Titan DeFi. */
+const makerPerson: JsonLdNode = {
+  "@context": "https://schema.org",
   "@type": "Person",
   "@id": personId,
-  name: "Berke (pzzaworks)",
-  url: "https://pzza.works",
-  sameAs: ["https://x.com/pzzaworks", "https://github.com/pzzaworks"],
+  name: "Berke Kiran",
+  alternateName: "Berke Kıran",
+  url: "https://berkekiran.com/",
 };
 
 /**
- * Root structured data shared across every page: Organization, WebSite, and the
- * SoftwareApplication describing the Titan dApp.
+ * Root structured data shared across every page: the studio Organization, the
+ * maker Person, the WebSite, and the WebApplication describing the Titan dApp.
  */
 export function buildSchemaGraph(): JsonLdNode[] {
   return [
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "@id": organizationId,
-      name: "Titan DeFi",
-      url: seoConfig.siteUrl,
-      logo: seoConfig.logoUrl,
-      description: seoConfig.siteDescription,
-      sameAs: [seoConfig.githubUrl, seoConfig.twitterUrl],
-      founder: authorPerson,
-    },
+    studioOrganization,
+    makerPerson,
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
       "@id": websiteId,
       name: seoConfig.siteName,
+      alternateName: [...seoConfig.siteAlternateNames],
       url: seoConfig.siteUrl,
       description: seoConfig.siteDescription,
       publisher: { "@id": organizationId },
     },
     {
       "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
+      "@id": applicationId,
       name: seoConfig.siteName,
+      alternateName: [...seoConfig.siteAlternateNames],
       applicationCategory: "FinanceApplication",
       operatingSystem: "Web",
       url: seoConfig.siteUrl,
       description: seoConfig.siteDescription,
+      sameAs: [seoConfig.githubUrl],
+      isPartOf: { "@id": websiteId },
       publisher: { "@id": organizationId },
       author: { "@id": personId },
       creator: { "@id": personId },

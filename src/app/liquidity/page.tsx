@@ -14,7 +14,7 @@ const schema = buildPageSchemaGraph({
 });
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Add TITAN/WETH Liquidity - Uniswap V4 on Sepolia",
+  title: "TITAN/WETH Liquidity - Uniswap V4 on Sepolia",
   description:
     "Provide TITAN/WETH liquidity on a Uniswap V4 Sepolia pool. Add liquidity, manage pool ranges, track LP positions, and collect fees in Titan's testnet interface.",
   path: "/liquidity",

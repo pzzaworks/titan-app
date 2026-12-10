@@ -8,7 +8,7 @@ const faqSchema = buildFaqSchema(homeFaqItems);
 
 export const metadata: Metadata = createPageMetadata({
   description:
-    "Try Titan, an experimental Sepolia DeFi app with token swaps, TITAN/WETH liquidity, staking, sTITAN, tUSD borrowing, governance, and a testnet faucet in one app.",
+    "Titan DeFi is a DeFi super app on Sepolia: swap on Uniswap V4, add liquidity, stake TITAN, borrow tUSD and vote, with a faucet for free testnet tokens.",
   path: "/",
   keywords: [
     "titan defi",

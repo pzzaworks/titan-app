@@ -104,34 +104,27 @@ export default function Home() {
         className="relative mb-14 flex h-[100svh] min-h-[100svh] flex-col justify-center overflow-hidden bg-[var(--color-titan-green-dark)]"
       >
         <div className="relative z-10 h-[100svh] min-h-[100svh] w-full">
-          <div className="relative h-full">
-            <motion.h1
-              className="pointer-events-none absolute inset-x-0 bottom-0 top-[var(--hero-navbar-clearance)] z-10 flex items-end justify-center overflow-hidden"
-              initial={{
-                opacity: 0,
-                y: prefersReducedMotion ? 0 : 72,
-                scaleY: prefersReducedMotion ? 1 : 1.16,
-                scaleX: prefersReducedMotion ? 1 : 0.96,
-              }}
-              animate={{ opacity: 1, y: 0, scaleY: 1, scaleX: 1 }}
-              transition={{
-                duration: prefersReducedMotion ? 0.01 : 1.08,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              style={{
-                y: heroYOffset,
-                transformOrigin: "center bottom",
-              }}
-            >
+          {/*
+            The scroll parallax stays on framer-motion (it starts at 0, so the
+            server HTML is unshifted), while the wordmark entrance is a CSS
+            animation on the h1 that plays from the first paint. The wordmark
+            is the LCP element, so it must not wait for hydration to appear.
+          */}
+          <motion.div className="relative h-full" style={{ y: heroYOffset }}>
+            <h1 className="pointer-events-none absolute inset-x-0 bottom-0 top-[var(--hero-navbar-clearance)] z-10 flex origin-bottom animate-hero-wordmark items-end justify-center overflow-hidden motion-reduce:animate-none">
               <span className="sr-only">Titan DeFi Super App on Sepolia</span>
-              <img
+              <Image
                 src="/titan-text.svg"
                 alt=""
                 aria-hidden="true"
+                width={2156}
+                height={796}
+                unoptimized
+                preload
                 className="block h-full w-full max-w-none object-fill object-center"
               />
-            </motion.h1>
-          </div>
+            </h1>
+          </motion.div>
         </div>
       </section>
 

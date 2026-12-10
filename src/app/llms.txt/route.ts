@@ -11,9 +11,9 @@ import { seoConfig } from "@/lib/seo";
 
 const { siteUrl, siteName, githubUrl, twitterUrl } = seoConfig;
 
-const body = `# ${siteName} DeFi
+const body = `# ${siteName}
 
-> Titan is an experimental decentralized finance (DeFi) app running on the Ethereum Sepolia testnet. It brings token swaps, liquidity, staking, liquid staking (sTITAN), tUSD borrowing, governance voting, and a testnet faucet into one interface. Titan uses test tokens only - there is no real money, and it is not deployed on Ethereum mainnet.
+> Titan DeFi is an experimental decentralized finance (DeFi) app running on the Ethereum Sepolia testnet. It brings token swaps, liquidity, staking, liquid staking (sTITAN), tUSD borrowing, governance voting, and a testnet faucet into one interface. Titan uses test tokens only - there is no real money, and it is not deployed on Ethereum mainnet.
 
 ## Core features
 

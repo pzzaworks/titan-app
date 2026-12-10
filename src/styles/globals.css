@@ -103,6 +103,7 @@ textarea:focus-within {
   --animate-fade-up: fadeUp 0.5s ease-out;
   --animate-slide-in: slideIn 0.3s ease-out;
   --animate-shimmer: shimmer 2s linear infinite;
+  --animate-hero-wordmark: heroWordmarkIn 1.08s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes fadeIn {
@@ -123,6 +124,16 @@ textarea:focus-within {
 @keyframes shimmer {
   from { background-position: -200% 0; }
   to { background-position: 200% 0; }
+}
+
+/*
+  Home hero wordmark entrance. It runs in CSS rather than framer-motion so it
+  starts with the first paint instead of after hydration (the wallet bundle
+  delays hydration by seconds, which kept the LCP element invisible).
+*/
+@keyframes heroWordmarkIn {
+  from { opacity: 0; transform: translateY(72px) scaleX(0.96) scaleY(1.16); }
+  to { opacity: 1; transform: none; }
 }
 
 /* Ensure CSS variables are set on :root */

@@ -6,8 +6,8 @@ import { createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Page Not Found",
-  description: "The page you requested could not be found on Titan.",
-  path: "/404",
+  description: "The page you requested could not be found on Titan DeFi.",
+  // No path: the 404 page has no URL of its own, so it gets no canonical.
   noIndex: true,
   keywords: ["404", "not found"],
 });
