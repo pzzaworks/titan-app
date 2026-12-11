@@ -223,12 +223,10 @@ export interface JsonLdNode {
   [key: string]: JsonLdValue;
 }
 
-// Shared entity ids. pzzaworks (the studio) and Berke Kiran (the maker) are
-// described in full on pzza.works and berkekiran.com; every product site
-// repeats the same compact nodes under the same @id so search engines merge
-// them into one entity instead of a separate one per site.
+// Shared entity ids. pzzaworks (the studio) is described in full on pzza.works;
+// every product site repeats the same compact node under the same @id so
+// search engines merge it into one entity instead of a separate one per site.
 const organizationId = "https://pzza.works/#organization";
-const personId = "https://berkekiran.com/#person";
 const websiteId = `${seoConfig.siteUrl}/#website`;
 const applicationId = `${seoConfig.siteUrl}/#app`;
 
@@ -243,24 +241,13 @@ const studioOrganization: JsonLdNode = {
   sameAs: ["https://github.com/pzzaworks", "https://x.com/pzzaworks"],
 };
 
-/** Berke Kiran, who builds and maintains Titan DeFi. */
-const makerPerson: JsonLdNode = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": personId,
-  name: "Berke Kiran",
-  alternateName: "Berke Kıran",
-  url: "https://berkekiran.com/",
-};
-
 /**
  * Root structured data shared across every page: the studio Organization, the
- * maker Person, the WebSite, and the WebApplication describing the Titan dApp.
+ * WebSite, and the WebApplication describing the Titan dApp.
  */
 export function buildSchemaGraph(): JsonLdNode[] {
   return [
     studioOrganization,
-    makerPerson,
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
@@ -284,8 +271,8 @@ export function buildSchemaGraph(): JsonLdNode[] {
       sameAs: [seoConfig.githubUrl],
       isPartOf: { "@id": websiteId },
       publisher: { "@id": organizationId },
-      author: { "@id": personId },
-      creator: { "@id": personId },
+      author: { "@id": organizationId },
+      creator: { "@id": organizationId },
       offers: {
         "@type": "Offer",
         price: "0",

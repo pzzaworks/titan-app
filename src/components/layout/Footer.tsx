@@ -68,15 +68,6 @@ export function Footer() {
               >
                 pzza.works
               </a>
-              {" · Made by "}
-              <a
-                href="https://berkekiran.com/"
-                target="_blank"
-                rel="noreferrer"
-                className="transition-colors hover:text-white"
-              >
-                Berke Kiran
-              </a>
             </p>
           </Reveal>
           <Reveal
