@@ -1,9 +1,15 @@
 <p align="center">
-  <img src="public/titan-logo.svg" alt="Titan" width="80" />
+  <img src="public/titan-logo.svg" alt="Titan DeFi" width="80" />
 </p>
+
+<h1 align="center">Titan DeFi</h1>
 
 <p align="center">
   A modern DeFi super app with Uniswap V4 integration.
+</p>
+
+<p align="center">
+  <strong>Sepolia testnet demo, contracts unaudited.</strong>
 </p>
 
 <p align="center">
@@ -13,12 +19,18 @@
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
 </p>
 
+## Screenshots
+
+| Swap | Add liquidity |
+| --- | --- |
+| ![Titan DeFi swap](.github/screenshots/swap.jpg) | ![Titan DeFi add liquidity](.github/screenshots/liquidity.jpg) |
+
 ## Features
 
 - **Swap** - Trade tokens with Uniswap V4 pools
 - **Liquidity** - Add/remove liquidity to V4 pools
 - **Earn** - Deposit ETH, earn TITAN rewards
-- **sTitan** - Stake TITAN, receive sTITAN with voting power
+- **sTITAN** - Stake TITAN, receive sTITAN with voting power
 - **Borrow** - Deposit TITAN collateral, borrow tUSD stablecoin
 - **Governance** - Create proposals and vote with sTITAN
 - **Faucet** - Get test tokens on Sepolia
