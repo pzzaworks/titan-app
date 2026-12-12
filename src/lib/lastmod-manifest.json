@@ -15,6 +15,10 @@
     "modified": "2026-11-18T06:07:16.000Z",
     "sha256": "a736ad2388c5b6093f91a38e12a02148e2540c3a1197538ebef66ba31dd2aad6"
   },
+  "src/app/how-titan-works/page.tsx": {
+    "modified": "2026-12-12T08:32:19.876Z",
+    "sha256": "ea714ee9448b228271170adeff0959122c956c5f967ac4756568ca2bb0207f83"
+  },
   "src/app/liquidity/page.tsx": {
     "modified": "2026-12-10T18:52:53.000Z",
     "sha256": "64649ac82b8f921670a2880d16aa26a1b416024b4ca0454243a5033496581d7e"
@@ -48,8 +52,8 @@
     "sha256": "a5c985e7add3cdcddc116c709568b8929d204626e5d79a92a54436bfb8cac831"
   },
   "src/components/pages/HomePage.tsx": {
-    "modified": "2026-12-10T18:52:53.000Z",
-    "sha256": "5a173b0a96bc9c9d29055422a22830ded373f84a1bcc142289b833916aeaf9d5"
+    "modified": "2026-12-10T19:42:46.000Z",
+    "sha256": "4406f91787a3d614412d55045a31c580d7d2bfebb29c5150769847334333f553"
   },
   "src/components/pages/LiquidityPage.tsx": {
     "modified": "2026-11-19T20:15:40.000Z",

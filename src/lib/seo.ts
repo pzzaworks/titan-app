@@ -4,10 +4,12 @@ export const seoConfig = {
   siteUrl: "https://titandefi.org",
   // "Titan" alone collides with many crypto brands, so the distinctive
   // "Titan DeFi" is the name everywhere (title, og:site_name, schema) and the
-  // short forms are only declared as alternate names.
+  // short forms are only declared as alternate names. Titles and the schema
+  // alternateName use "Titan DeFi (Sepolia testnet)" so answer engines never
+  // read the app as a mainnet product.
   siteName: "Titan DeFi",
-  siteAlternateNames: ["Titan", "titandefi.org"],
-  siteTitle: "Titan DeFi: Testnet Super App for Swap, Stake and Borrow",
+  siteAlternateNames: ["Titan DeFi (Sepolia testnet)", "Titan", "titandefi.org"],
+  siteTitle: "Titan DeFi (Sepolia testnet): Swap, Stake and Borrow",
   siteDescription:
     "Titan DeFi is an experimental DeFi app on Ethereum Sepolia that brings swaps, liquidity, staking, borrowing, governance, sTITAN, and faucet flows into one interface.",
   defaultKeywords: [
@@ -24,7 +26,7 @@ export const seoConfig = {
     "decentralized finance",
     "testnet",
   ],
-  titleTemplate: "%s | Titan DeFi",
+  titleTemplate: "%s | Titan DeFi (Sepolia testnet)",
   defaultOgImage: {
     url: "/og-image.png",
     width: 1200,
@@ -204,6 +206,12 @@ export const sitemapRoutes: SitemapRoute[] = [
     priority: 0.7,
     changeFrequency: "weekly",
     sourceFiles: ["src/app/faucet/page.tsx", "src/components/pages/FaucetPage.tsx"],
+  },
+  {
+    path: "/how-titan-works",
+    priority: 0.7,
+    changeFrequency: "monthly",
+    sourceFiles: ["src/app/how-titan-works/page.tsx"],
   },
 ];
 

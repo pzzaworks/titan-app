@@ -12,7 +12,6 @@ const aiCrawlers = [
   "ChatGPT-User",
   "OAI-SearchBot",
   "ClaudeBot",
-  "Claude-Web",
   "PerplexityBot",
   "Google-Extended",
   "Applebot-Extended",

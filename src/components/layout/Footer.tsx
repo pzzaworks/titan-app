@@ -21,6 +21,7 @@ const productColumns = [
 ];
 
 const resourceLinks = [
+  { href: "/how-titan-works", label: "How Titan works" },
   { href: config.links.github, label: "GitHub" },
 ];
 
