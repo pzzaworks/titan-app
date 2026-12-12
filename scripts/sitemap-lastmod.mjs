@@ -35,7 +35,6 @@ const SOURCES = [
   "src/app/borrow/page.tsx",
   "src/app/governance/page.tsx",
   "src/app/faucet/page.tsx",
-  "src/app/how-titan-works/page.tsx",
   "src/components/pages/HomePage.tsx",
   "src/components/pages/HomeFaq.tsx",
   "src/components/pages/home-faq.ts",

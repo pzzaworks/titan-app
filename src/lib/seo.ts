@@ -207,12 +207,6 @@ export const sitemapRoutes: SitemapRoute[] = [
     changeFrequency: "weekly",
     sourceFiles: ["src/app/faucet/page.tsx", "src/components/pages/FaucetPage.tsx"],
   },
-  {
-    path: "/how-titan-works",
-    priority: 0.7,
-    changeFrequency: "monthly",
-    sourceFiles: ["src/app/how-titan-works/page.tsx"],
-  },
 ];
 
 /**

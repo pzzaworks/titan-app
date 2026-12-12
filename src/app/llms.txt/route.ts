@@ -29,7 +29,6 @@ const body = `# ${siteName}
 
 - [Home](${siteUrl}): Overview of the Titan DeFi app and the full testnet loop.
 - [Faucet](${siteUrl}/faucet): The recommended first step - claim test tokens, then move into swap, liquidity, earn, borrow, and governance.
-- [How Titan works](${siteUrl}/how-titan-works): Architecture of the Uniswap v4 swap, sTITAN staking, and tUSD borrowing flows, with every Sepolia contract address.
 
 ## Legal
 
