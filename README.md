@@ -148,7 +148,7 @@ Contributions are welcome. For larger changes, open an issue or a discussion fir
 
 ## Security
 
-Titan DeFi is a testnet demo. The contracts have not been audited and should not be used with real funds. Please do not report security issues in public issues or discussions; contact the maintainers privately through the [pzzaworks GitHub profile](https://github.com/pzzaworks) instead.
+Titan DeFi is a testnet demo. The contracts have not been audited and should not be used with real funds. Please do not report security issues in public issues or discussions. Report them privately through [GitHub private vulnerability reporting](https://github.com/pzzaworks/titan-app/security/advisories/new) instead.
 
 ## License
 
