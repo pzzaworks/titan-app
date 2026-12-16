@@ -27,7 +27,8 @@ const VAULT = "0x77c7AEa612CBF37c4fEDdc8f21B56A3F267e065b" as `0x${string}`;
 
 export const config = {
   appName: "Titan",
-  appDescription: "DeFi app",
+  appDescription:
+    "Experimental DeFi app on Ethereum Sepolia: swap, liquidity, earn, sTITAN, borrow, governance and faucet.",
   appUrl: "https://titandefi.org",
 
   chains: [sepolia] as const,
