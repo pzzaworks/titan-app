@@ -101,9 +101,9 @@ export default function Home() {
     <div className="bg-[var(--color-background)] text-[var(--color-foreground)]">
       <section
         ref={heroRef}
-        className="relative mb-14 flex h-[100svh] min-h-[100svh] flex-col justify-center overflow-hidden bg-[var(--color-titan-green-dark)]"
+        className="relative mb-14 flex h-[calc(100svh-var(--address-notice-height))] flex-col justify-center overflow-hidden bg-[var(--color-titan-green-dark)]"
       >
-        <div className="relative z-10 h-[100svh] min-h-[100svh] w-full">
+        <div className="relative z-10 h-[calc(100svh-var(--address-notice-height))] w-full">
           {/*
             The scroll parallax stays on framer-motion (it starts at 0, so the
             server HTML is unshifted), while the wordmark entrance is a CSS

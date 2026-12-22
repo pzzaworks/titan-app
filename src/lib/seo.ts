@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 
 export const seoConfig = {
   siteUrl: "https://titan.pzza.works",
+  /** Previous domain; it redirects here until its registration runs out */
+  retiredDomain: "titandefi.org",
   // "Titan" alone collides with many crypto brands, so the distinctive
   // "Titan DeFi" is the name everywhere (title, og:site_name, schema) and the
   // short forms are only declared as alternate names. Titles and the schema

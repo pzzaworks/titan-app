@@ -142,6 +142,7 @@ textarea:focus-within {
   --color-titan-green-light: #26d260;
   --color-titan-green-text: #147133;
   --hero-navbar-clearance: calc(env(safe-area-inset-top) + 5.75rem);
+  --address-notice-height: 4rem;
   --color-foreground: #2a1a1d;
   --color-background: #eae5dd;
   --color-card: #ffffff;
@@ -150,6 +151,12 @@ textarea:focus-within {
   --color-muted-foreground: #645757;
   --color-border: #d7d2cc;
   --color-ring: #26d862;
+}
+
+ (min-width: 768px) {
+  :root {
+    --address-notice-height: 2.75rem;
+  }
 }
 
 /* Base styles */

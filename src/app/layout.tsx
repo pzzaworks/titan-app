@@ -3,6 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import { Roboto_Mono } from "next/font/google";
 import Script from "next/script";
 import { Providers } from "./providers";
+import { AddressNotice } from "@/components/layout/AddressNotice";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { buildSchemaGraph, seoConfig } from "@/lib/seo";
@@ -101,6 +102,7 @@ export default function RootLayout({
             />
           ) : null}
           <div className="relative min-h-screen flex flex-col">
+            <AddressNotice />
             <Navbar />
             <div className="flex-1">{children}</div>
             <Footer />

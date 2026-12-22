@@ -73,8 +73,9 @@ export function Navbar() {
     };
   }, [mobileMenuOpen]);
 
+  // Zero height, so it overlays the page: it starts below the address notice and sticks once that scrolls away.
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header className="sticky inset-x-0 top-0 z-50 h-0">
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
