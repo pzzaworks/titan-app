@@ -62,6 +62,13 @@ const nextConfig = {
   // Legal pages are shared across pzzaworks projects and live on pzza.works.
   async redirects() {
     return [
+      // The app moved from titandefi.org to titan.pzza.works; old links keep their path.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '(?:www\\.)?titandefi\\.org' }],
+        destination: 'https://titan.pzza.works/:path*',
+        permanent: true,
+      },
       { source: '/terms', destination: 'https://pzza.works/terms-conditions', permanent: true },
       { source: '/privacy', destination: 'https://pzza.works/privacy-policy', permanent: true },
     ];

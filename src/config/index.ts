@@ -29,7 +29,7 @@ export const config = {
   appName: "Titan",
   appDescription:
     "Experimental DeFi app on Ethereum Sepolia: swap, liquidity, earn, sTITAN, borrow, governance and faucet.",
-  appUrl: "https://titandefi.org",
+  appUrl: "https://titan.pzza.works",
 
   chains: [sepolia] as const,
   defaultChain: sepolia,

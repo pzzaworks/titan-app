@@ -8,7 +8,7 @@
  * organic crawl. Safe to run repeatedly and idempotent.
  *
  * Verification file: public/0d6721dbeea607aff2f764c80ccd6724.txt is served at
- * https://titandefi.org/0d6721dbeea607aff2f764c80ccd6724.txt and contains the key below.
+ * https://titan.pzza.works/0d6721dbeea607aff2f764c80ccd6724.txt and contains the key below.
  *
  * Usage:  npm run indexnow            (submits every URL in the sitemap)
  * Coolify runs it as the post-deployment command inside the fresh container.
@@ -17,7 +17,7 @@
  * container (or answer 502 while the proxy switches over).
  */
 
-const HOST = "titandefi.org";
+const HOST = "titan.pzza.works";
 const KEY = "0d6721dbeea607aff2f764c80ccd6724";
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const PUBLIC_ORIGIN = `https://${HOST}`;

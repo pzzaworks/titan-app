@@ -82,7 +82,7 @@ export function createOgImage({ title }: OgImageOptions): ImageResponse {
         </div>
 
         <div style={{ display: "flex", fontSize: 27, color: brandMuted }}>
-          titandefi.org
+          titan.pzza.works
         </div>
       </div>
     ),

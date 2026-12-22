@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://titandefi.org"><img src="https://img.shields.io/badge/app-titandefi.org-243025" alt="Live App" /></a>
+  <a href="https://titan.pzza.works"><img src="https://img.shields.io/badge/app-titan.pzza.works-243025" alt="Live App" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/pzzaworks/titan-app" alt="License: MIT" /></a>
   <a href="https://github.com/pzzaworks/titan-app/discussions"><img src="https://img.shields.io/github/discussions/pzzaworks/titan-app" alt="GitHub Discussions" /></a>
   <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-000000?logo=next.js&logoColor=white" alt="Next.js" /></a>
@@ -28,7 +28,7 @@
 
 ## Overview
 
-Titan DeFi is an experimental DeFi app on the Ethereum Sepolia testnet. It puts the main DeFi building blocks behind a single interface: token swaps and liquidity on Uniswap V4 pools, TITAN staking, liquid staking with governance voting power, a collateralized stablecoin, on-chain governance and a testnet faucet. The live app runs at [titandefi.org](https://titandefi.org).
+Titan DeFi is an experimental DeFi app on the Ethereum Sepolia testnet. It puts the main DeFi building blocks behind a single interface: token swaps and liquidity on Uniswap V4 pools, TITAN staking, liquid staking with governance voting power, a collateralized stablecoin, on-chain governance and a testnet faucet. The live app runs at [titan.pzza.works](https://titan.pzza.works).
 
 The project is split into two repositories:
 
@@ -112,7 +112,7 @@ The same file also holds the Uniswap V4 PoolManager, PositionManager, Universal 
 | `pnpm start` | Serve the production build |
 | `pnpm lint` | Run ESLint |
 | `pnpm lastmod` | Regenerate `src/lib/lastmod-manifest.json` for the sitemap |
-| `pnpm indexnow` | Submit the live sitemap URLs of titandefi.org to IndexNow |
+| `pnpm indexnow` | Submit the live sitemap URLs of titan.pzza.works to IndexNow |
 
 ## Project structure
 

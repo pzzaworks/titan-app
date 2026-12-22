@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const seoConfig = {
-  siteUrl: "https://titandefi.org",
+  siteUrl: "https://titan.pzza.works",
   // "Titan" alone collides with many crypto brands, so the distinctive
   // "Titan DeFi" is the name everywhere (title, og:site_name, schema) and the
   // short forms are only declared as alternate names. Titles and the schema
   // alternateName use "Titan DeFi (Sepolia testnet)" so answer engines never
   // read the app as a mainnet product.
   siteName: "Titan DeFi",
-  siteAlternateNames: ["Titan DeFi (Sepolia testnet)", "Titan", "titandefi.org"],
+  siteAlternateNames: ["Titan DeFi (Sepolia testnet)", "Titan", "titan.pzza.works"],
   siteTitle: "Titan DeFi (Sepolia testnet): Swap, Stake and Borrow",
   siteDescription:
     "Titan DeFi is an experimental DeFi app on Ethereum Sepolia that brings swaps, liquidity, staking, borrowing, governance, sTITAN, and faucet flows into one interface.",
