@@ -269,6 +269,8 @@ export function buildSchemaGraph(): JsonLdNode[] {
       name: seoConfig.siteName,
       alternateName: [...seoConfig.siteAlternateNames],
       applicationCategory: "FinanceApplication",
+      disambiguatingDescription:
+        "An experimental DeFi app on the Ethereum Sepolia testnet that uses test tokens only. Not related to other products called Titan.",
       operatingSystem: "Web",
       url: seoConfig.siteUrl,
       description: seoConfig.siteDescription,

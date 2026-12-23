@@ -8,6 +8,11 @@ import type { FaqItem } from "@/lib/seo";
  */
 export const homeFaqItems: FaqItem[] = [
   {
+    question: "Can I practise DeFi without risking money?",
+    answer:
+      "Yes, that is what Titan is for. Claim free test tokens from the faucet, then swap, provide liquidity, stake, borrow and vote on the Ethereum Sepolia testnet. The transactions are real ones on a public test network, but the tokens have no value.",
+  },
+  {
     question: "Is Titan real money or a mainnet app?",
     answer:
       "No. Titan is an experimental app that runs on the Ethereum Sepolia testnet, not on Ethereum mainnet. It uses test tokens only, so nothing you do in Titan involves real funds or real value.",

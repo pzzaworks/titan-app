@@ -48,15 +48,15 @@
     "sha256": "a5c985e7add3cdcddc116c709568b8929d204626e5d79a92a54436bfb8cac831"
   },
   "src/components/pages/HomePage.tsx": {
-    "modified": "2026-12-10T19:42:46.000Z",
-    "sha256": "4406f91787a3d614412d55045a31c580d7d2bfebb29c5150769847334333f553"
+    "modified": "2026-12-22T16:06:01.000Z",
+    "sha256": "464d223f2912adc68dc871ed32d3288f58a7739a1be472e350565d9a61071434"
   },
   "src/components/pages/LiquidityPage.tsx": {
     "modified": "2026-11-19T20:15:40.000Z",
     "sha256": "eced4e6b0b034ff0780367c306dbd340f3c6f4b62ec5a36ca99ffbbb9e77ac20"
   },
   "src/components/pages/home-faq.ts": {
-    "modified": "2026-06-06T21:12:17.000Z",
-    "sha256": "e7287207c1dfa877a818b683a26fbf710b1f02439a42be12a67c67b9ceb1cd96"
+    "modified": "2026-12-23T08:47:31.328Z",
+    "sha256": "992a0b3e7bddc3c7b53c2a748176af9b718adfcc95a78160dc18927d381f9c07"
   }
 }
